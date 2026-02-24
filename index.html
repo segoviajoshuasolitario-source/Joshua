@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joshua Segovia | Code Portfolio</title>
+
+  <!-- POPPINS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none; /* NO UNDERLINE */
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #1abc9c;
+    }
+
+    /* MENU ICON */
+    .menu-btn {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(to right, #2c3e50, #1abc9c);
+      color: white;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid #ffeb3b;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .hero span {
+      color: #ffeb3b;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .btn {
+      background: #ffeb3b;
+      color: #333;
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 25px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 60px 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .section p {
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      font-weight: 300;
+    }
+
+    .light {
+      background: white;
+      border-radius: 10px;
+    }
+
+    /* SKILLS */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .skill {
+      background: #1abc9c;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    /* PROJECTS */
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 22px;
+      margin: 0 10px;
+      text-decoration: none; /* REMOVE LINE */
+    }
+
+    .social-icons a:hover {
+      color: #1abc9c;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #2c3e50;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        display: none;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        padding: 15px 0;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .profile-img {
+        width: 110px;
+        height: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">JS</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="Profile.jpg" alt="Profile Image" class="profile-img">
+    <h1>Hello, I'm <span>Joshua Segovia</span></h1>
+    <p>Aspiring Web & Mobile App Developer</p>
+    <a href="#projects" class="btn">View My Work</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      I am a student developer passionate about building web and mobile
+      applications that help communities and local businesses grow.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section light">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Java</div>
+      <div class="skill">PHP</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Flutter</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="card">
+        <h3>Bantayan Bites</h3>
+        <p>Food ordering app for local vendors.</p>
+      </div>
+      <div class="card">
+        <h3>ClickCare</h3>
+        <p>Service booking app for freelancers.</p>
+      </div>
+      <div class="card">
+        <h3>FocusVault</h3>
+        <p>Study app to reduce distractions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section light">
+    <h2>Contact</h2>
+    <p>Email: joshuasegovia@email.com</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-icons">
+      <a href="https://facebook.com/yourprofile" target="_blank">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="mailto:joshuasegovia@email.com">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- MENU SCRIPT -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>
